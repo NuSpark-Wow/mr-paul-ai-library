@@ -140,13 +140,6 @@ button{font-family:inherit;cursor:pointer}
 .back:hover{border-color:var(--brass);color:var(--brass)}
 .crumbs h2{font-family:var(--serif);font-weight:600;font-size:clamp(22px,3vw,30px);margin:0}
 .crumbs .count{color:var(--soft);font-size:14.5px}
-.voice{margin-left:auto;display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
-.voice button{border:0;background:transparent;color:var(--soft);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;min-height:36px}
-.voice button.on{background:var(--brass);color:#1a1405}
-.voice.speed{margin-left:0}
-.voice.speed.hide{display:none}
-.pausebtn{border:1px solid var(--brass);background:transparent;color:var(--brass);border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px;min-height:36px}
-.pausebtn.on{background:var(--brass);color:#1a1405}
 .copypanel{position:absolute;inset:0;z-index:5;background:rgba(251,249,243,.97);display:flex;flex-direction:column;gap:10px;padding:18px clamp(14px,4vw,40px)}
 .copypanel b{font-family:var(--serif);font-size:21px;color:#16203a}
 .copypanel p{margin:0;font-size:15px;line-height:1.5;color:#3b4560}
@@ -167,7 +160,7 @@ button{font-family:inherit;cursor:pointer}
 .topic .n{font-size:12.5px;letter-spacing:.14em;color:var(--brass);font-weight:600}
 .topic b{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.2}
 .topic span{color:var(--soft);font-size:13.5px}
-.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .tool{display:flex;flex-direction:column;gap:8px;text-align:left;padding:16px;border-radius:var(--radius);border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:132px}
 .tool:hover{border-color:var(--brass)}
 .tool b{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.25}
@@ -192,7 +185,43 @@ body.solo .screen{height:clamp(520px,calc(100vh - 250px),860px)}
 .bar button{flex:none;border:1px solid var(--rule);background:#fff;color:#3b4560;border-radius:8px;padding:6px 11px;font-weight:600;font-size:13px;min-height:34px}
 .bar button:hover{border-color:var(--brass-d);color:var(--brass-d)}
 .bar button.done{background:#2f7d4f;border-color:#2f7d4f;color:#fff}
-.bar #copyBtn{display:none}   /* the yellow note's button does this job now */
+.bar button.stop{background:#b3412f;border-color:#b3412f;color:#fff}
+.bar button.stop:hover{background:#962f20;color:#fff;border-color:#962f20}
+/* report toolbar: pinned at the top of the screen once a report appears */
+.rtools{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;padding:8px 12px;background:#fff6dc;border-bottom:1px solid #ecd9a0;flex:none}
+.rtools button{flex:none;border:1.5px solid #e2c77a;background:#fff;color:#4a3b12;border-radius:999px;padding:6px 13px;font-weight:700;font-size:13.5px;min-height:36px;line-height:1.15}
+.rtools button:hover:not(:disabled){border-color:var(--brass-d);background:#fff0c4}
+.rtools button:disabled{opacity:.45;cursor:default}
+.rtools button[aria-expanded="true"]{background:var(--brass);border-color:var(--brass-d)}
+.rtools .other{background:var(--pink);border-color:var(--pink);color:#fff;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;padding:4px 14px}
+.rtools .other:hover:not(:disabled){background:#2c3a5e;border-color:#2c3a5e;color:#fff}
+.rtools .other small{font-weight:500;font-size:11px;opacity:.85;margin-top:1px}
+.secrow{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#fffbef;border-bottom:1px solid #ecd9a0;flex:none;max-height:150px;overflow-y:auto}
+.secrow .lab{flex-basis:100%;font-size:12.5px;font-weight:700;color:#7a5a12;letter-spacing:.06em;text-transform:uppercase}
+.secrow button{border:1.5px solid var(--brass-d);background:#fff;color:#6b4d12;border-radius:999px;padding:6px 12px;font-weight:600;font-size:13.5px;min-height:34px;text-align:left}
+.secrow button:hover{background:var(--brass);color:#1a1405}
+.ailinks2 a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:10px;background:var(--pink);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.ailinks2 a:hover{background:#2c3a5e}
+.sayhint{flex-basis:100%;font-size:13.5px;color:#5a6480;margin:0 0 2px 2px}
+/* photo tools: copy to an AI that edits pictures */
+.photo-use{max-width:680px;margin:0 auto}
+.photo-use h2{font-family:var(--serif);font-weight:600;font-size:27px;color:#16203a;margin:0 0 8px}
+.photo-use .lead{font-size:17px;line-height:1.6;margin:0 0 18px}
+.photo-use ol{font-size:16.5px;line-height:1.65;padding-left:24px;margin:0 0 18px}
+.photo-use .big{border:0;border-radius:12px;background:var(--pink);color:#fff;font-weight:700;font-size:17px;padding:14px 22px;min-height:52px}
+.photo-use .big.done{background:#2f7d4f}
+.photo-use .note{font-size:14px;color:#5d6680;margin-top:16px;line-height:1.5}
+/* special sections: Kids Corner and Photo Fun */
+.specials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.topic.kids{background:linear-gradient(160deg,#2f9e6a,#1f7a52);border-color:#6fd3a2}
+.topic.kids .n,.topic.kids span{color:#e6fff2}
+.topic.photo{background:linear-gradient(160deg,#7a4bc2,#5a338f);border-color:#b48ef0}
+.topic.photo .n,.topic.photo span{color:#f1e8ff}
+.tool.kids{background:#1f7a52;border-color:#4fb985}
+.tool.kids p{color:#dcf7e9}.tool.kids .tag{color:#bff0d6}
+.tool.photo{background:#5a338f;border-color:#9a72d8}
+.tool.photo p{color:#ece2fb}.tool.photo .tag{color:#d9c6f7}
+@media (max-width:620px){.specials{grid-template-columns:1fr}}
 .endtip{flex-wrap:wrap;margin:22px 0 6px}
 .endtip > span{flex:1 1 320px}
 .ailinks{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 18px}
@@ -274,7 +303,7 @@ body.solo .screen{height:clamp(520px,calc(100vh - 250px),860px)}
 .choice{border:1.5px solid var(--brass-d);background:#fff;color:#6b4d12;border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px;min-height:42px;text-align:left;line-height:1.3}
 .choice:hover{background:var(--brass);color:#1a1405;border-color:var(--brass)}
 .choice:disabled{opacity:.5}
-.say{display:flex;gap:8px;padding:10px 12px;background:var(--paper2);border-top:1px solid var(--rule);flex:none}
+.say{display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px 10px;background:var(--paper2);border-top:1px solid var(--rule);flex:none}
 .say input{flex:1;min-width:0;height:48px;border:1.5px solid var(--rule);border-radius:10px;background:#fff;color:var(--pink);padding:0 14px;font:inherit;font-size:16px;outline:none}
 .say input:focus{border-color:var(--brass-d)}
 .say button{flex:none;height:48px;padding:0 22px;border:0;border-radius:10px;background:var(--pink);color:#fff;font-weight:700;font-size:16px}
@@ -305,18 +334,15 @@ body.solo .screen{height:clamp(520px,calc(100vh - 250px),860px)}
   .bar .name{font-size:13.5px}
   .bar button{padding:6px 9px}
   .say button{padding:0 16px}
+  .rtools{gap:5px;padding:6px 8px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.rtools::-webkit-scrollbar{display:none}.rtools button{font-size:12.5px;padding:5px 10px;min-height:34px;white-space:nowrap}
 }
 @media print{
   html,body{background:#fff}
-  .top,.crumbs,.bar,.tip,.say,.choices,.notice,.neck,.base,.toast,.repl,.copypanel,.nophoto{display:none !important}
+  .top,.crumbs,.bar,.tip,.say,.rtools,.secrow,.choices,.notice,.neck,.base,.toast,.repl,.copypanel,.nophoto{display:none !important}
   .bezel{background:none;box-shadow:none;padding:0}.bezel::after{display:none}
   .screen{height:auto !important;overflow:visible}.view{overflow:visible;padding:0}
   .you{display:none}
 }
-.rategrp{display:flex;align-items:center;gap:6px;padding:4px 12px!important}
-.rategrp input{width:130px;accent-color:#c9a227;height:28px}
-.rategrp .rl{font-size:18px}
-.rategrp #rateVal{min-width:92px;font-size:13px!important;padding:6px 8px!important}
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -341,6 +367,8 @@ body.solo .screen{height:clamp(520px,calc(100vh - 250px),860px)}
   <div id="vTopics">
     <div class="sectionlabel">Learning Paths · three tools, one mini-course</div>
     <div class="paths" id="paths"></div>
+    <div class="sectionlabel">Special sections</div>
+    <div class="specials" id="specials"></div>
     <div class="sectionlabel" id="topicsLabel">Choose a topic</div>
     <div class="topics" id="topics"></div>
   </div>
@@ -355,24 +383,33 @@ body.solo .screen{height:clamp(520px,calc(100vh - 250px),860px)}
   <!-- 3. a tool running on the computer screen -->
   <div id="vRun" class="hide">
     <div class="crumbs"><button class="back" id="toTools">← Back to tools</button><span class="count" id="runTopic"></span>
-      <div class="voice" role="group" aria-label="Voice"><button id="vMan">🔊 Man</button><button id="vWoman">🔊 Woman</button><button id="vMute">🔇 Mute</button></div>
-      <div class="voice speed" role="group" aria-label="Voice speed" style="display:none"><button id="sSlow">🐢 Slower</button><button id="sNormal" class="on">▶ Normal</button><button id="sFast">🐇 Faster</button></div><div class="voice rategrp" role="group" aria-label="Voice speed slider"><span class="rl" aria-hidden="true">🐢</span><input type="range" id="rate" min="0.8" max="1.25" step="0.05" value="1" aria-label="Voice speed: slide left for slower, right for faster"><span class="rl" aria-hidden="true">🐇</span><button id="rateVal" title="Tap to go back to normal speed">Normal</button></div>
-      <button class="pausebtn hide" id="vPause">⏸ Pause</button></div>
+</div>
     <div class="pc">
       <div class="bezel">
         <div class="screen">
           <div class="bar">
             <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
             <div class="name" id="runName"></div>
+            <button id="stopBtn" class="stop hide" title="Stop this answer here">■ Stop</button>
             <button id="copyBtn" title="Copy this tool's instructions to paste into another AI">Copy<span class="wide"> instructions</span></button>
-            <button id="printBtn" title="Print or save as PDF">Save</button>
             <button id="restart" title="Start this tool over">Start over</button>
+            <button id="closeBtn" title="Close this tool and go back to the list">✕ Close</button>
           </div>
-          <div class="tip" id="tip"><span><b>See how your favorite AI answers.</b> Copy this tool's instructions and paste them into ChatGPT, Claude or another AI for a second perspective, and often more pictures too.</span><button id="copyBtn2">Copy instructions</button></div>
+          <div class="rtools hide" id="rtools" role="toolbar" aria-label="Report tools">
+            <button id="rDouble">⤢ Double this report</button>
+            <button id="rExpand" aria-expanded="false">☰ Expand a section ▾</button>
+            <button id="rSimpler">☺ Explain it simpler</button>
+            <button id="rAsk">? Ask a question</button>
+            <button id="rOther" class="other"><span>✦ Get Another AI's Response</span><small>plus enhanced images</small></button>
+            <button id="rSave">⎙ Save</button>
+          </div>
+          <div class="secrow hide" id="secRow"></div>
           <div class="view" id="view" aria-live="polite"></div>
+          <div class="copypanel hide" id="aiPanel"><b>Your report is copied</b><p id="aiHelp">Paste it into ChatGPT, Gemini, Claude or Copilot to get another response and enhanced images.</p><textarea id="aiText" class="hide" readonly aria-label="Your report, ready to copy"></textarea><div class="row ailinks2" id="aiLinks"></div><div class="row"><button class="alt" id="aiClose">Close</button></div></div>
           <div class="copypanel hide" id="copyPanel"><b>Copy these instructions</b><p id="copyHelp"></p><textarea id="copyText" readonly aria-label="This tool's instructions"></textarea><div class="row"><button id="copyAgain">Copy all</button><button class="alt" id="copyClose">Close</button></div></div>
-          <div class="say">
-            <input id="say" maxlength="600" placeholder="Type your reply…" autocomplete="off" aria-label="Type your answer or question">
+          <div class="say" id="sayBox">
+            <div class="sayhint" id="sayHint">Type your answer or a question, then tap Send.</div>
+            <input id="say" maxlength="600" autocomplete="off" aria-label="Type your answer or question">
             <button id="send">Send</button>
           </div>
         </div>
@@ -724,21 +761,23 @@ function showChoices(labels){
   labels.forEach(l => { const b = document.createElement("button"); b.className = "choice"; b.textContent = l; b.onclick = () => send(l); box.appendChild(b); });
   $("view").appendChild(box);
 }
-function setBusy(on){ busy = on; $("send").disabled = on; $("view").querySelectorAll(".choice").forEach(b => b.disabled = on); }
+let curAbort = null, stopped = false;
+function setBusy(on){ busy = on; $("send").disabled = on; $("view").querySelectorAll(".choice").forEach(b => b.disabled = on); ["rDouble","rExpand","rSimpler","rOther"].forEach(i => $(i).disabled = on); $("stopBtn").classList.toggle("hide", !on || !tool || !!tool.c); }
 // Keeps the start of the new answer at the top of the screen while it arrives, until the reader scrolls on their own.
 let pinned = false;
-function toTop(el){ if (!pinned) return; const first = !el.previousElementSibling || el.previousElementSibling.id === "tip"; $("view").scrollTop = first ? 0 : Math.max(0, el.offsetTop - 64); }   // the first answer stays at the top, under the banner
+function toTop(el){ if (!pinned) return; const first = !el.previousElementSibling; $("view").scrollTop = first ? 0 : Math.max(0, el.offsetTop - 64); }   // the first answer stays at the top
 ["wheel", "touchmove", "mousedown", "keydown"].forEach(ev => $("view").addEventListener(ev, () => { pinned = false; }, { passive: true }));
 
 async function run(more){
   const my = ++runId, id = tool.id;
-  setBusy(true); clearChoices(); stopSpeech(); spokenTo = 0; lastRaw = ""; lastDone = false; held = []; $("copyPanel").classList.add("hide");
+  setBusy(true); clearChoices(); $("copyPanel").classList.add("hide"); $("aiPanel").classList.add("hide"); $("secRow").classList.add("hide");
   const turn = addTurn("page");
   turn.innerHTML = '<p class="waiting cursor">' + (more ? "Continuing" : "Mr. Paul is getting your answer ready") + '</p>';
   pinned = true; toTop(turn);
   let raw = "", err = "";
   try {
-    const r = await fetch("/api/run", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tool: id, messages }) });
+    stopped = false; curAbort = (window.AbortController ? new AbortController() : null);
+    const r = await fetch("/api/run", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tool: id, messages }), signal: curAbort ? curAbort.signal : undefined });
     if (!r.ok) { const d = await r.json().catch(() => null); err = (d && d.reason) || ("H" + r.status); }
     else if (r.body && r.body.getReader) {
       const reader = r.body.getReader(), dec = new TextDecoder(); let last = 0;
@@ -747,12 +786,14 @@ async function run(more){
         if (done) break;
         raw += dec.decode(value, { stream: true });
         if (my !== runId) { try { reader.cancel(); } catch(e) {} return; }
-        if (Date.now() - last > 140) { last = Date.now(); turn.innerHTML = md(splitButtons(raw).text, true) || '<p class="waiting cursor"></p>'; const tail = turn.lastElementChild; if (tail) tail.classList.add("cursor"); toTop(turn); feedSpeech(raw, false); }
+        if (Date.now() - last > 140) { last = Date.now(); turn.innerHTML = md(splitButtons(raw).text, true) || '<p class="waiting cursor"></p>'; const tail = turn.lastElementChild; if (tail) tail.classList.add("cursor"); toTop(turn); }
       }
     } else raw = await r.text();
   } catch(e) { if (!raw) err = "N0"; }
+  curAbort = null;
   if (my !== runId) return;
   setBusy(false);
+  if (stopped && !raw.trim()) { const prev = turn.previousElementSibling; turn.remove(); if (prev && prev.classList.contains("you")) prev.remove(); messages.pop(); return; }
   if (!raw.trim()) {
     turn.innerHTML = "<h3>The connection dropped.</h3><p>Something went wrong. Please try again.</p>";
     const code = document.createElement("p"); code.style.cssText = "font-size:12px;color:#7a8299"; code.textContent = "Code: " + (err || "E0"); turn.appendChild(code);
@@ -766,12 +807,12 @@ async function run(more){
   const parts = splitButtons(raw);
   if (!complete) parts.labels = [];
   turn.innerHTML = md(parts.text, false);
-  feedSpeech(raw, true);
   loadPictures(turn);
-  if (complete && parts.text.length > 900) addEndTip(turn);
+  if (complete && parts.text.length > 900) showReportTools(parts.text);
   showChoices(parts.labels);
   if (!complete) {
     const box = document.createElement("div"); box.className = "choices";
+    if (stopped) { const n = document.createElement("p"); n.className = "waiting"; n.textContent = "Stopped. Tap Continue to pick up where Mr. Paul left off, or ask something new."; turn.appendChild(n); }
     const b = document.createElement("button"); b.className = "choice"; b.textContent = "Continue ▸";
     b.onclick = () => { clearChoices(); messages.push({ role: "user", content: "Continue from exactly where you stopped, mid-sentence if needed. Do not repeat anything and do not start over." }); run(true); };
     box.appendChild(b); $("view").appendChild(box);
@@ -779,44 +820,79 @@ async function run(more){
   toTop(turn);
   track("tool_turn", { tool: id, turn: Math.ceil(messages.length / 2) });
 }
-// After a full answer: take it further in another AI, which can also make Word documents and custom images.
-// Only the latest answer carries it, so it never piles up.
-function addEndTip(turn){
-  document.querySelectorAll(".endtip").forEach(e => e.remove());
-  const box = document.createElement("div"); box.className = "tip endtip";
-  const t = document.createElement("span");
-  const b = document.createElement("b"); b.textContent = "Take it further in your favorite AI. ";
-  t.appendChild(b);
-  t.appendChild(document.createTextNode("Copy this tool's instructions and paste them into ChatGPT, Claude, Gemini, Grok, Copilot or Meta AI. They can also create downloadable Word documents and custom images for your report, and they usually run faster. Here, pictures can take a little longer to appear, but they will show."));
-  const btn = document.createElement("button"); btn.textContent = "Copy instructions";
-  btn.onclick = async () => { await $("copyBtn").onclick(); btn.textContent = "✓ Copied. Now paste"; setTimeout(() => btn.textContent = "Copy instructions", 4000); };
-  const links = document.createElement("div"); links.className = "ailinks";
-  [["ChatGPT", "https://chatgpt.com/"], ["Claude", "https://claude.ai/new"], ["Gemini", "https://gemini.google.com/app"], ["Grok", "https://grok.com/"], ["Copilot", "https://copilot.microsoft.com/"], ["Meta AI", "https://www.meta.ai/"]].forEach(([n, u]) => {
-    const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open " + n + " ↗";
-    a.onclick = () => track("open_ai", { ai: n }); links.appendChild(a);
-  });
-  box.appendChild(t); box.appendChild(btn); box.appendChild(links);
-  turn.appendChild(box);
-}
-function send(text){
+function send(text, prompt){
   text = String(text || $("say").value).trim();
   if (!text || busy || !tool) return;
-  $("say").value = "";
+  $("say").value = ""; $("sayHint").textContent = "Type your answer or a question, then tap Send.";
   clearChoices();
   const you = addTurn("you"); const s = document.createElement("span"); s.textContent = text; you.appendChild(s);
-  messages.push({ role: "user", content: text });
+  messages.push({ role: "user", content: prompt || text });
   run();
 }
 function startTool(){
   runId++; messages = [{ role: "user", content: "Hello" }];   // every tool opens with its own welcome
-  const tip = document.getElementById("tip") || window.__tip; window.__tip = tip;   // the banner sits at the top of each answer and scrolls away with it
-  $("view").innerHTML = ""; if (tip) $("view").appendChild(tip); $("say").value = "";
+  $("view").innerHTML = ""; $("say").value = ""; lastReport = "";
+  $("rtools").classList.add("hide"); $("secRow").classList.add("hide"); $("aiPanel").classList.add("hide");
+  $("sayBox").classList.toggle("hide", !!tool.c);
+  if (tool.c) return photoScreen();
   run();
+}
+// Photo tools work best in an AI that edits pictures, so they open a copy-and-go screen instead of running here.
+function photoScreen(){
+  const v = $("view"); v.innerHTML = "";
+  const box = document.createElement("div"); box.className = "photo-use";
+  box.innerHTML = '<h2></h2><p class="lead"></p><ol><li>Tap <b>Copy instructions</b> below.</li><li>Open <b>ChatGPT</b> or <b>Google Gemini</b>. Both can create and edit pictures.</li><li>Paste the instructions, press Enter, then upload your photo when Mr. Paul asks for it.</li></ol>';
+  box.querySelector("h2").textContent = tool.t; box.querySelector(".lead").textContent = tool.d;
+  const btn = document.createElement("button"); btn.className = "big"; btn.textContent = "Copy instructions";
+  btn.onclick = async () => { await $("copyBtn").onclick(); btn.textContent = "✓ Copied. Now open an AI and paste"; btn.classList.add("done"); setTimeout(() => { btn.textContent = "Copy instructions"; btn.classList.remove("done"); }, 5000); };
+  box.appendChild(btn);
+  const links = document.createElement("div"); links.className = "row ailinks2"; links.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin-top:12px";
+  [["ChatGPT", "https://chatgpt.com/"], ["Gemini", "https://gemini.google.com/app"]].forEach(([n, u]) => { const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open " + n + " ↗"; a.onclick = () => track("open_ai", { ai: n, from: "photo" }); links.appendChild(a); });
+  box.appendChild(links);
+  const note = document.createElement("p"); note.className = "note"; note.textContent = "Why not here? This site can't edit your photos yet, and these AIs do it beautifully. Only use photos of people who have said it's okay.";
+  box.appendChild(note); v.appendChild(box); v.scrollTop = 0;
 }
 $("send").onclick = () => send();
 $("say").addEventListener("keydown", e => { if (e.key === "Enter") send(); });
 $("restart").onclick = () => { if (tool) startTool(); };
-$("printBtn").onclick = () => window.print();
+$("closeBtn").onclick = () => { location.hash = lastList; };
+$("stopBtn").onclick = () => { if (curAbort) { stopped = true; try { curAbort.abort(); } catch(e) {} } };
+
+/* ---------- report toolbar ---------- */
+let lastReport = "";
+const plainReport = t => t.replace(/\[\[[^\]]*\]\]/g, "").replace(/\n{3,}/g, "\n\n").trim();
+function headingsOf(t){
+  const out = []; t.split("\n").forEach(l => { const m = l.match(/^\s*#{2,3}\s+(.+?)\s*#*\s*$/); if (m) { const h = m[1].replace(/[*_`]/g, "").replace(/^\d+[.)]\s*/, "").trim(); if (h && h.length < 90 && !out.includes(h)) out.push(h); } });
+  return out;
+}
+function showReportTools(text){
+  lastReport = text;
+  $("rtools").classList.remove("hide");
+  const hs = headingsOf(text); $("rExpand").classList.toggle("hide", hs.length < 2);
+  const row = $("secRow"); row.innerHTML = ""; row.classList.add("hide"); $("rExpand").setAttribute("aria-expanded", "false");
+  const lab = document.createElement("div"); lab.className = "lab"; lab.textContent = "Pick a section to expand"; row.appendChild(lab);
+  hs.forEach(h => { const b = document.createElement("button"); b.textContent = h; b.onclick = () => { row.classList.add("hide"); $("rExpand").setAttribute("aria-expanded", "false"); track("report_tool", { tool: tool.id, act: "expand" }); send("Expand section: " + h, 'Expand the section "' + h + '" from your last report into a full, detailed report of its own: more facts, examples, numbers and stories, with a picture or diagram if it helps. Keep the same style and end with the usual buttons.'); }; row.appendChild(b); });
+}
+function reportAct(label, prompt, act){ if (busy || !lastReport) return; track("report_tool", { tool: tool.id, act }); send(label, prompt); }
+$("rDouble").onclick = () => reportAct("Double this report", "Double this report: rewrite your last report at twice the length. Keep the same sections, and add more facts, examples, numbers, stories and details to each one, plus any important section that was missing. End with the usual buttons.", "double");
+$("rSimpler").onclick = () => reportAct("Explain it simpler", "Explain your last report more simply, as if to a curious 12-year-old: short sentences, everyday words, a helpful comparison or two, and the most important points first. Keep it accurate. End with the usual buttons.", "simpler");
+$("rExpand").onclick = () => { if (busy) return; const row = $("secRow"), open = row.classList.toggle("hide") === false; $("rExpand").setAttribute("aria-expanded", open ? "true" : "false"); };
+$("rAsk").onclick = () => { $("sayHint").textContent = "Ask Mr. Paul anything about this report, then tap Send."; try { $("say").focus(); } catch(e) {} };
+$("rSave").onclick = () => window.print();
+$("rOther").onclick = async () => {
+  if (!lastReport || !tool) return;
+  const text = "Here is a report from Mr. Paul's AI Library (Learn...Wow!), from the tool \"" + tool.t + "\". Please give me your own response on the same subject: check it for accuracy, add anything important that's missing, and create enhanced images or illustrations to go with it.\n\n---\n\n" + plainReport(lastReport);
+  const ok = await tryCopy(text);
+  $("aiText").value = text; $("aiText").classList.toggle("hide", ok);
+  $("aiPanel").querySelector("b").textContent = ok ? "Your report is copied" : "Copy your report";
+  $("aiHelp").textContent = ok ? "Paste it into ChatGPT, Gemini, Claude or Copilot to get another response and enhanced images." : "Select all the text below and copy it, then paste it into ChatGPT, Gemini, Claude or Copilot to get another response and enhanced images.";
+  const links = $("aiLinks"); links.innerHTML = "";
+  [["ChatGPT", "https://chatgpt.com/"], ["Gemini", "https://gemini.google.com/app"], ["Claude", "https://claude.ai/new"], ["Copilot", "https://copilot.microsoft.com/"]].forEach(([n, u]) => { const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open " + n + " ↗"; a.onclick = () => track("open_ai", { ai: n, from: "report" }); links.appendChild(a); });
+  $("aiPanel").classList.remove("hide");
+  if (!ok) { try { $("aiText").focus(); $("aiText").select(); } catch(e) {} }
+  track("another_ai", { tool: tool.id, quick: ok ? "yes" : "no" });
+};
+$("aiClose").onclick = () => $("aiPanel").classList.add("hide");
 
 /* ---------- copy this tool's instructions, to paste into another AI for a second perspective ---------- */
 let instr = { id: "", text: "" }, toastTimer = 0;
@@ -854,7 +930,7 @@ $("copyBtn").onclick = async () => {
   const ok = await tryCopy(instr.text);
   if (ok) {
     // the button itself says so, right where the reader is looking
-    ["copyBtn", "copyBtn2"].forEach(bid => {
+    ["copyBtn"].forEach(bid => {
       const b = $(bid); if (!b._was) b._was = b.innerHTML;
       b.textContent = "✓ Copied. Now paste"; b.classList.add("done"); clearTimeout(b._t);
       b._t = setTimeout(() => { b.innerHTML = b._was; b.classList.remove("done"); }, 3500);
@@ -863,7 +939,6 @@ $("copyBtn").onclick = async () => {
   } else showCopyPanel(instr.text, false);
   track("copy_instructions", { tool: id, quick: ok ? "yes" : "no" });
 };
-$("copyBtn2").onclick = () => $("copyBtn").onclick();
 $("copyAgain").onclick = async () => {
   const t = $("copyText"); try { t.focus(); t.select(); t.setSelectionRange(0, t.value.length); } catch(e) {}
   let ok = false; try { ok = document.execCommand("copy"); } catch(e) {}
@@ -872,243 +947,18 @@ $("copyAgain").onclick = async () => {
 };
 $("copyClose").onclick = () => $("copyPanel").classList.add("hide");
 
-/* ---------- voice: Man, Woman or Mute. Each answer is read aloud a passage at a time as it arrives. ---------- */
-let voicePref = "mute", ctx = null, voiceOff = false, sayGen = 0, queue = [], playing = false, curNode = null, spokenTo = 0;
-let lastVoice = "man", curItem = null, lastRaw = "", lastDone = false, held = [];   // for picking up again after Mute
-try { if (localStorage.getItem("mpl_voice_last") === "woman") lastVoice = "woman"; } catch(e) {}
-try { const v = localStorage.getItem("mpl_voice"); if (v === "woman" || v === "man") voicePref = v; } catch(e) {}
-var paused = false;   // the voice is waiting mid-sentence
-let speedPref = "normal";
-// Voice speed stays at normal (Pause and Continue let people go at their own pace)
-function unlock(){
-  try { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === "suspended" && !paused) ctx.resume(); } catch(e) {}
-  try { blessVoiceEl(); } catch(e) {}
-}
-["pointerdown", "keydown"].forEach(ev => document.addEventListener(ev, unlock, { passive: true }));   // sound may only start after a tap or key press
-function stopSpeech(){
-  if (paused) { paused = false; if (voiceEl) voiceEl._held = false; try { if (ctx) ctx.resume(); } catch(e) {} try { speechSynthesis.resume(); } catch(e) {} }
-  sayGen++; queue = []; playing = false; curItem = null; pauseUI();
-  try { if (curNode) { curNode.onended = null; curNode.stop(); } } catch(e) {}
-  curNode = null;
-  try { speechSynthesis.cancel(); } catch(e) {}
-}
-function setVoice(p){
-  const was = voicePref;
-  if (p !== was) { const cut = [curItem, ...queue].filter(Boolean).map(i => i.text); if (cut.length) held = cut; stopSpeech(); }
-  voicePref = p;
-  if (p !== "mute") { lastVoice = p; try { localStorage.setItem("mpl_voice_last", p); } catch(e) {} }
-  $("vMan").classList.toggle("on", p === "man"); $("vWoman").classList.toggle("on", p === "woman"); $("vMute").classList.toggle("on", p === "mute"); const sp = document.querySelector(".voice.speed"); if (sp) sp.classList.toggle("hide", p === "mute");
-  try { localStorage.setItem("mpl_voice", p); } catch(e) {}
-  // turning the voice back on (or switching voices) mid-answer picks up from the passage that was cut off
-  if (p !== "mute" && p !== was && (held.length || lastRaw)) {
-    held.forEach(t => queue.push({ text: forVoice(t, p), voice: p, audio: null })); held = [];
-    if (lastRaw) feedSpeech(lastRaw, lastDone);
-    if (queue.length) pump();
-  }
-}
-$("vMan").onclick = () => { unlock(); setVoice("man"); };
-$("vWoman").onclick = () => { unlock(); setVoice("woman"); };
-$("vMute").onclick = () => { unlock(); setVoice(voicePref === "mute" ? lastVoice : "mute"); };   // tap again to bring the voice back
-setVoice(voicePref);
-// Slower, Normal, Faster: changes the voice right away, even in the middle of a passage
-function setSpeed(p){
-  const changed = p !== speedPref; speedPref = p;
-  if (changed) { queue.forEach(i => { i.audio = null; }); respeed(); }   // the rest of the answer, and the passage being read now, switch speed right away
-  $("sSlow").classList.toggle("on", p === "slow"); $("sNormal").classList.toggle("on", p === "normal"); $("sFast").classList.toggle("on", p === "fast");
-  try { localStorage.setItem("mpl_speed", p); } catch(e) {}
-}
-// a short sample in the new speed, only when nothing is being read
-function speedSample(text){ unlock(); if (!playing && voicePref !== "mute") { queue.push({ text, voice: voicePref, audio: null }); pump(); } }
-$("sSlow").onclick = () => { setSpeed("slow"); speedSample("Okay, I'll talk a little slower now."); };
-$("sNormal").onclick = () => { setSpeed("normal"); speedSample("Back to my normal speed."); };
-$("sFast").onclick = () => { setSpeed("fast"); speedSample("Okay, I'll talk a little faster now."); };
-setSpeed(speedPref);
-// Pause and Continue: the voice waits right where it is
-function pauseUI(){ const b = $("vPause"); b.classList.toggle("hide", !playing); b.textContent = paused ? "▶ Continue" : "⏸ Pause"; b.classList.toggle("on", paused); }
-$("vPause").onclick = () => {
-  if (!playing) return;
-  paused = !paused;
-  if (paused) { try { if (ctx) ctx.suspend(); } catch(e) {} elHold(); try { speechSynthesis.pause(); } catch(e) {} }
-  else { try { if (ctx) ctx.resume(); } catch(e) {} elUnhold(); try { speechSynthesis.resume(); } catch(e) {} }
-  pauseUI();
-};
-// Turns the written answer into plain words for speaking: no picture markers, no Markdown symbols.
-function plainText(t){
-  return t.replace(/\[\[[^\]]*\]\]/g, " ")
-    .split("\n").filter(l => !/^\s*\|?\s*:?-{2,}/.test(l) && !/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(l))
-    .map(l => l.replace(/^\s*#{1,6}\s*/, "").replace(/^\s*>\s?/, "").replace(/^\s*[-*•]\s+/, "").replace(/^\s*\|/, "").replace(/\|\s*$/, "").replace(/\s*\|\s*/g, ", ")
-      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/[*_`]+/g, "").trim())
-    .map(l => l && !/[.!?:;,]$/.test(l) ? l + "." : l)
-    .join(" ").replace(/\s+/g, " ").trim();
-}
-function passages(text){
-  const out = []; const re = /[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g; let m, buf = "";
-  while ((m = re.exec(text))) { if (buf.length + m[0].length > 1500 && buf) { out.push(buf.trim()); buf = ""; } buf += m[0]; }
-  if (buf.trim()) out.push(buf.trim());
-  return out;
-}
-// Called as the answer streams in: speaks each finished stretch of text once.
-// The woman's voice doesn't say she is Mr. Paul: "Hi, it's Mr. Paul" is spoken as a welcome instead.
-// Only what is heard changes; the words on screen stay exactly as the tool wrote them.
-function forVoice(text, voice){
-  if (voice !== "woman") return text;
-  return text
-    .replace(/\b(hi|hello|hey)[,!]?\s+(it['’]s|it is|this is|i['’]m|i am)\s+mr\.?\s*paul\b([.!,]?)/gi, (m, g1, g2, end) => "Hi, welcome to Mr. Paul's AI Library" + (end ? "." : ","))
-    .replace(/\b(it['’]s|this is|i['’]m|i am)\s+mr\.?\s*paul\b/gi, "this is Mr. Paul's AI Library");
-}
-function feedSpeech(raw, done){
-  lastRaw = raw; lastDone = done;
-  if (voicePref === "mute") return;
-  const text = splitButtons(raw).text;
-  const upto = done ? text.length : text.lastIndexOf("\n\n");
-  if (upto <= spokenTo || (!done && upto - spokenTo < 350)) return;
-  const spoken = plainText(text.slice(spokenTo, upto)); spokenTo = upto;
-  passages(spoken).forEach(p => { if (/[a-z0-9]/i.test(p)) queue.push({ text: forVoice(p, voicePref), voice: voicePref, audio: null }); });
-  if (queue[0] && !queue[0].audio) queue[0].audio = fetchAudio(queue[0]);
-  pump();
-}
-async function fetchAudio(item){
-  if (voiceOff || !ctx) return null;
-  try {
-    const r = await fetch("/api/speak", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: item.text, voice: item.voice, speed: speedPref }) });
-    if (r.status === 501) { voiceOff = true; return null; }
-    if (!r.ok) return null;
-    const d = await r.json();
-    const bytes = Uint8Array.from(atob(d.audio), c => c.charCodeAt(0));
-    const url = URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" }));   // for the speed-adjustable player
-    const buf = await ctx.decodeAudioData(bytes.buffer); buf._url = url;
-    return buf;
-  } catch(e) { return null; }
-}
-// Evens out loudness so both voices play at the same strong level (a limiter stops distortion)
-function leveled(buf){
-  let sum = 0, n = 0; const d = buf.getChannelData(0);
-  for (let i = 0; i < d.length; i += 16) { sum += d[i] * d[i]; n++; }
-  const rms = Math.sqrt(sum / Math.max(1, n)) || 0.05;
-  const g = ctx.createGain(); g.gain.value = Math.min(4, Math.max(0.6, 0.16 / rms));
-  const lim = ctx.createDynamicsCompressor();
-  lim.threshold.value = -6; lim.knee.value = 4; lim.ratio.value = 12; lim.attack.value = 0.003; lim.release.value = 0.15;
-  g.connect(lim); lim.connect(ctx.destination);
-  return g;
-}
-
-/* ---------- voice speed slider ---------- */
-// The recorded voice plays through an audio player, so the slider changes its speed instantly, any time,
-// while keeping a natural pitch. Loudness levelling still applies. If the player can't start, the old way is used.
-var voiceEl = null, voiceElSrc = null, rateNow = 1;
-try { const r0 = parseFloat(localStorage.getItem("mpl_rate")); if (r0 >= 0.8 && r0 <= 1.25) rateNow = r0; } catch(e) {}
-var SILENT_CLIP = "data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA";
-function getVoiceEl(){
-  if (voiceEl) return voiceEl;
-  if (!ctx || !ctx.createMediaElementSource) return null;
-  try {
-    const el = new Audio(); el.setAttribute("playsinline", ""); el.preload = "auto";
-    el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true;
-    voiceElSrc = ctx.createMediaElementSource(el); voiceEl = el;
-  } catch(e) { voiceEl = null; }
-  return voiceEl;
-}
-function blessVoiceEl(){
-  const el = getVoiceEl(); if (!el || el._blessed) return; el._blessed = true;
-  try { el.src = SILENT_CLIP; const p = el.play(); if (p) p.catch(() => {}); } catch(e) {}
-}
-// Returns a stand-in for the old sound node (start, stop, onended), or null to play the old way
-function elPlay(a){
-  const el = getVoiceEl(); if (!el || !a || !a.url || !a.buf) return null;
-  let ended = null, backup = null;
-  const node = {
-    _el: true,
-    set onended(f){ ended = f; el.onended = f ? () => { if (ended) ended(); } : null; if (backup) backup.onended = el.onended; },
-    get onended(){ return ended; },
-    start(when, off){
-      try { voiceElSrc.disconnect(); } catch(e) {}
-      voiceElSrc.connect(typeof leveled === "function" ? leveled(a.buf) : ctx.destination);
-      el.pause();
-      const go = () => {
-        try { el.currentTime = off || 0; } catch(e) {}
-        el.playbackRate = rateNow;
-        const p = el.play();
-        if (p) p.catch(() => {   // the browser refused the player: play the old way instead
-          node._el = false;
-          try { backup = ctx.createBufferSource(); backup.buffer = a.buf; backup.connect(typeof leveled === "function" ? leveled(a.buf) : ctx.destination); backup.onended = el.onended; backup.start(0, off || 0); } catch(e) {}
-        });
-      };
-      if (el.src !== a.url) { el.src = a.url; el.addEventListener("loadedmetadata", go, { once: true }); el.load(); } else go();
-    },
-    stop(){ el.onended = null; el.pause(); if (backup) { try { backup.onended = null; backup.stop(); } catch(e) {} } }
-  };
-  return node;
-}
-function elHold(){ if (voiceEl && !voiceEl.paused) { voiceEl._held = true; voiceEl.pause(); } }
-function elUnhold(){ if (voiceEl && voiceEl._held) { voiceEl._held = false; voiceEl.playbackRate = rateNow; const p = voiceEl.play(); if (p) p.catch(() => {}); } }
-(function(){
-  const r = document.getElementById("rate"), lab = document.getElementById("rateVal"); if (!r || !lab) return;
-  const show = () => { lab.textContent = Math.abs(rateNow - 1) < 0.01 ? "Normal" : (rateNow < 1 ? "Slower " : "Faster ") + rateNow.toFixed(2).replace(/0$/, "") + "×"; };
-  r.value = rateNow; show();
-  r.addEventListener("input", () => {
-    rateNow = parseFloat(r.value) || 1; if (Math.abs(rateNow - 1) < 0.03) rateNow = 1;
-    if (voiceEl) voiceEl.playbackRate = rateNow;
-    try { localStorage.setItem("mpl_rate", rateNow); } catch(e) {}
-    show();
-  });
-  lab.onclick = () => { r.value = 1; r.dispatchEvent(new Event("input")); };   // tap the label to go back to normal
-})();
-var curT0 = 0, curDur = 0, curResolve = null, respeedId = 0;
-function startNode(buf, offset, resolve){
-  let node = elPlay({ buf, url: buf._url });
-  if (!node) { node = ctx.createBufferSource(); node.buffer = buf; node.connect(leveled(buf)); }
-  node.onended = resolve; curNode = node; curResolve = resolve;
-  curT0 = ctx.currentTime - (offset || 0); curDur = buf.duration;
-  node.start(0, offset || 0);
-}
-function playBuffer(buf){
-  return new Promise(resolve => {
-    try { startNode(buf, 0, resolve); } catch(e) { resolve(); }
-  });
-}
-// Speed changed while a passage is being read: record it again at the new speed and carry on from the same spot
-async function respeed(){
-  if (!curNode || !curItem || paused || voicePref === "mute") return;
-  const my = ++respeedId, item = curItem;
-  const buf = await fetchAudio(item);
-  if (my !== respeedId || !buf || curItem !== item || !curNode || paused) return;
-  const frac = Math.min(0.98, Math.max(0, (ctx.currentTime - curT0) / (curDur || 1)));
-  const old = curNode, done = curResolve;
-  try { old.onended = null; old.stop(); } catch(e) {}
-  try { startNode(buf, frac * buf.duration, done); } catch(e) { done && done(); }
-}
-// If the recorded voice is unavailable, the device's own voice reads instead.
-function deviceVoice(text){
-  return new Promise(resolve => {
-    if (!("speechSynthesis" in window)) return resolve();
-    try {
-      const u = new SpeechSynthesisUtterance(text); u.rate = speedPref === "slow" ? 0.75 : speedPref === "fast" ? 1.3 : 0.98; u.onend = resolve; u.onerror = resolve;
-      speechSynthesis.speak(u); setTimeout(resolve, 120000);
-    } catch(e) { resolve(); }
-  });
-}
-async function pump(){
-  if (playing) return;
-  playing = true; pauseUI(); const gen = sayGen;
-  while (queue.length && gen === sayGen) {
-    const item = queue.shift(); curItem = item;
-    if (!item.audio) item.audio = fetchAudio(item);
-    if (queue[0] && !queue[0].audio) queue[0].audio = fetchAudio(queue[0]);   // gets the next passage ready while this one plays
-    const buf = await item.audio;
-    if (gen !== sayGen) return;
-    if (buf) await playBuffer(buf); else await deviceVoice(item.text);
-  }
-  if (gen === sayGen) { playing = false; curItem = null; pauseUI(); }
-}
+/* (the voice was retired: answers are read on screen) */
+function stopSpeech(){}
 
 /* ---------- topics, tool cards, search ---------- */
 function show(which){ ["vTopics", "vTools", "vRun"].forEach(v => $(v).classList.toggle("hide", v !== which)); $("tagline").classList.toggle("hide", which === "vRun"); }
 function toolCard(t, withTopic){
-  const b = document.createElement("button"); b.className = "tool";
-  if (withTopic) { const g = document.createElement("span"); g.className = "tag"; g.textContent = TOPICS[t.k]; b.appendChild(g); }
+  const b = document.createElement("button"); b.className = "tool" + (TOPICS[t.k] === "Kids Corner" ? " kids" : t.c ? " photo" : "");
+  const tagText = withTopic ? TOPICS[t.k] : (t.o || "");
+  if (tagText) { const g = document.createElement("span"); g.className = "tag"; g.textContent = tagText; b.appendChild(g); }
   const n = document.createElement("b"); n.textContent = t.t; b.appendChild(n);
   const p = document.createElement("p"); p.textContent = t.d; b.appendChild(p);
-  const o = document.createElement("span"); o.className = "open"; o.textContent = "Open this tool →"; b.appendChild(o);
+  const o = document.createElement("span"); o.className = "open"; o.textContent = t.c ? "Use it in ChatGPT or Gemini →" : "Open this tool →"; b.appendChild(o);
   b.onclick = () => { location.hash = "#/tool/" + t.id; };
   return b;
 }
@@ -1140,9 +990,19 @@ function renderPath(i){
 }
 function renderTopics(){
   renderPaths();
-  const box = $("topics"); box.innerHTML = "";
+  const box = $("topics"); box.innerHTML = ""; const sp = $("specials"); sp.innerHTML = "";
+  const SPECIAL = { "Kids Corner": ["kids", "Fun, simple tools for kids about 6 to 12"], "Photo Fun & Image Studio": ["photo", "Use with ChatGPT or Gemini to play with your photos"] };
+  Object.keys(SPECIAL).forEach(name => {
+    const i = TOPICS.indexOf(name); const count = TOOLS.filter(t => t.k === i).length; if (i < 0 || !count) return;
+    const b = document.createElement("button"); b.className = "topic " + SPECIAL[name][0];
+    const n = document.createElement("span"); n.className = "n"; n.textContent = SPECIAL[name][1]; b.appendChild(n);
+    const wrap = document.createElement("div");
+    const t = document.createElement("b"); t.textContent = name; wrap.appendChild(t);
+    const c = document.createElement("span"); c.textContent = count + " tools"; c.style.display = "block"; c.style.marginTop = "4px"; wrap.appendChild(c);
+    b.appendChild(wrap); b.onclick = () => { location.hash = "#/topic/" + i; }; sp.appendChild(b);
+  });
   let pos = 0;
-  TOPICS.map((name, i) => ({ name, i })).sort((a, b) => a.name.localeCompare(b.name)).forEach(({ name, i }) => {
+  TOPICS.map((name, i) => ({ name, i })).filter(x => !SPECIAL[x.name]).sort((a, b) => a.name.localeCompare(b.name)).forEach(({ name, i }) => {
     const count = TOOLS.filter(t => t.k === i).length; if (!count) return; pos++;
     const b = document.createElement("button"); b.className = "topic";
     const n = document.createElement("span"); n.className = "n"; n.textContent = String(pos).padStart(2, "0"); b.appendChild(n);
@@ -1194,7 +1054,7 @@ function route(){
     try { window.scrollTo(0, 0); } catch(e) {}
     return;
   }
-  runId++; setBusy(false); stopSpeech(); $("copyPanel").classList.add("hide");   // leaving a tool stops its answer and its voice
+  runId++; if (curAbort) { try { curAbort.abort(); } catch(e) {} } setBusy(false); $("copyPanel").classList.add("hide"); $("aiPanel").classList.add("hide");   // leaving a tool stops its answer
   if ((m = h.match(/^#\/path\/(\d+)/)) && PATHS[+m[1]]) { lastList = h; $("search").value = ""; renderPath(+m[1]); return; }
   if ((m = h.match(/^#\/topic\/(\d+)/)) && TOPICS[+m[1]]) { lastList = h; $("search").value = ""; renderList(TOPICS[+m[1]], TOOLS.filter(t => t.k === +m[1]), false); return; }
   if ((m = h.match(/^#\/search\/(.*)/))) {
