@@ -865,17 +865,27 @@ function headingsOf(t){
   const out = []; t.split("\n").forEach(l => { const m = l.match(/^\s*#{2,3}\s+(.+?)\s*#*\s*$/); if (m) { const h = m[1].replace(/[*_`]/g, "").replace(/^\d+[.)]\s*/, "").trim(); if (h && h.length < 90 && !out.includes(h)) out.push(h); } });
   return out;
 }
+const isKids = () => !!tool && TOPICS[tool.k] === "Kids Corner";
 function showReportTools(text){
   lastReport = text;
   $("rtools").classList.remove("hide");
+  const kid = isKids();
+  $("rDouble").textContent = kid ? "★ Tell me more!" : "⤢ Double this report";
+  $("rExpand").firstChild.textContent = kid ? "☰ More about one part ▾" : "☰ Expand a section ▾";
+  $("rSimpler").textContent = kid ? "☺ Make it even easier" : "☺ Explain it simpler";
   const hs = headingsOf(text); $("rExpand").classList.toggle("hide", hs.length < 2);
   const row = $("secRow"); row.innerHTML = ""; row.classList.add("hide"); $("rExpand").setAttribute("aria-expanded", "false");
-  const lab = document.createElement("div"); lab.className = "lab"; lab.textContent = "Pick a section to expand"; row.appendChild(lab);
-  hs.forEach(h => { const b = document.createElement("button"); b.textContent = h; b.onclick = () => { row.classList.add("hide"); $("rExpand").setAttribute("aria-expanded", "false"); track("report_tool", { tool: tool.id, act: "expand" }); send("Expand section: " + h, 'Expand the section "' + h + '" from your last report into a full, detailed report of its own: more facts, examples, numbers and stories, with a picture or diagram if it helps. Keep the same style and end with the usual buttons.'); }; row.appendChild(b); });
+  const lab = document.createElement("div"); lab.className = "lab"; lab.textContent = kid ? "Pick a part to hear more about" : "Pick a section to expand"; row.appendChild(lab);
+  hs.forEach(h => { const b = document.createElement("button"); b.textContent = h; b.onclick = () => { row.classList.add("hide"); $("rExpand").setAttribute("aria-expanded", "false"); track("report_tool", { tool: tool.id, act: "expand" }); if (kid) send("More about: " + h, 'Tell me more about "' + h + '" from your last report. Keep your usual short, fun kid style and length: a few new facts or a mini story I did not hear yet, with a picture if it helps. End with the usual buttons.');
+      else send("Expand section: " + h, 'Expand the section "' + h + '" from your last report into a full, detailed report of its own: more facts, examples, numbers and stories, with a picture or diagram if it helps. Keep the same style and end with the usual buttons.'); }; row.appendChild(b); });
 }
 function reportAct(label, prompt, act){ if (busy || !lastReport) return; track("report_tool", { tool: tool.id, act }); send(label, prompt); }
-$("rDouble").onclick = () => reportAct("Double this report", "Double this report: rewrite your last report at twice the length. Keep the same sections, and add more facts, examples, numbers, stories and details to each one, plus any important section that was missing. End with the usual buttons.", "double");
-$("rSimpler").onclick = () => reportAct("Explain it simpler", "Explain your last report more simply, as if to a curious 12-year-old: short sentences, everyday words, a helpful comparison or two, and the most important points first. Keep it accurate. End with the usual buttons.", "simpler");
+$("rDouble").onclick = () => isKids()
+  ? reportAct("Tell me more!", "Tell me more! Give me a second short, fun part that continues your last report with new facts, a fun comparison or a mini story I did not hear yet. Keep your usual kid style and length, and do not repeat what you already said. End with the usual buttons.", "more_kids")
+  : reportAct("Double this report", "Double this report: rewrite your last report at twice the length. Keep the same sections, and add more facts, examples, numbers, stories and details to each one, plus any important section that was missing. End with the usual buttons.", "double");
+$("rSimpler").onclick = () => isKids()
+  ? reportAct("Make it even easier", "Explain your last report even more simply, for a younger child about 6 or 7: very short sentences, easy words, one fun comparison, and the most important point first. Keep it accurate and keep your usual kid style. End with the usual buttons.", "simpler_kids")
+  : reportAct("Explain it simpler", "Explain your last report more simply, as if to a curious 12-year-old: short sentences, everyday words, a helpful comparison or two, and the most important points first. Keep it accurate. End with the usual buttons.", "simpler");
 $("rExpand").onclick = () => { if (busy) return; const row = $("secRow"), open = row.classList.toggle("hide") === false; $("rExpand").setAttribute("aria-expanded", open ? "true" : "false"); };
 $("rAsk").onclick = () => { $("sayHint").textContent = "Ask Mr. Paul anything about this report, then tap Send."; try { $("say").focus(); } catch(e) {} };
 $("rSave").onclick = () => window.print();
