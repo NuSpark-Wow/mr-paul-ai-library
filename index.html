@@ -447,7 +447,7 @@ function inline(s){
 function splitButtons(raw){
   const labels = [];
   raw = raw.replace(/\n?\[\[END\]\]\s*$/, "");
-  const text = raw.replace(/\[\[BUTTONS:\s*([^\]]*)\]\]/gi, (m, list) => { list.split("|").forEach(x => { x = x.trim(); if (x && labels.length < 14 && !labels.includes(x)) labels.push(x.slice(0, 80)); }); return ""; });
+  const text = raw.replace(/\[\[BUTTONS:\s*([^\]]*)\]\]/gi, (m, list) => { list.split("|").forEach(x => { x = x.trim(); if (x && labels.length < 30 && !labels.includes(x)) labels.push(x.slice(0, 80)); }); return ""; });
   return { text, labels };
 }
 const MARK = /^\s*\[\[(PHOTO|DIAGRAM):\s*([^\]]+)\]\]\s*$/i;
