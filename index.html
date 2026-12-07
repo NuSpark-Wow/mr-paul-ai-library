@@ -1359,7 +1359,7 @@ function stopSpeech(){}
 /* ---------- topics, tool cards, search ---------- */
 function show(which){ ["vTopics", "vTools", "vRun"].forEach(v => $(v).classList.toggle("hide", v !== which)); $("tagline").classList.toggle("hide", which === "vRun"); }
 function toolCard(t, withTopic){
-  const b = document.createElement("button"); b.className = "tool" + (TOPICS[t.k] === "Kids Corner" ? " kids" : t.c ? " photo" : "");
+  const b = document.createElement("button"); b.className = "tool" + (TOPICS[t.k] === "Kids Corner" ? " kids" : TOPICS[t.k] === "Photo Fun & Image Studio" ? " photo" : "");
   const tagText = withTopic ? TOPICS[t.k] : (t.o || "");
   if (tagText) { const g = document.createElement("span"); g.className = "tag"; g.textContent = tagText; b.appendChild(g); }
   const n = document.createElement("b"); n.textContent = t.t; b.appendChild(n);
