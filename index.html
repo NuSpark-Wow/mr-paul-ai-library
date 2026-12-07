@@ -1237,7 +1237,9 @@ function startTool(){
 function photoScreen(){
   const v = $("view"); v.innerHTML = "";
   const box = document.createElement("div"); box.className = "photo-use";
-  box.innerHTML = '<h2></h2><p class="lead"></p><ol><li>Tap <b>Copy instructions</b> below.</li><li>Open <b>ChatGPT</b> or <b>Google Gemini</b>. Both can create and edit pictures.</li><li>Paste the instructions, press Enter, then upload your photo when Mr. Paul asks for it.</li></ol>';
+  box.innerHTML = '<h2></h2><p class="lead"></p><ol><li>Tap <b>Copy instructions</b> below.</li><li>Open <b>ChatGPT</b> or <b>Google Gemini</b>. Both can create and edit pictures.</li><li id="pstep3"></li></ol>';
+  const isPhoto = TOPICS[tool.k] === "Photo Fun & Image Studio";
+  box.querySelector("#pstep3").textContent = isPhoto ? "Paste the instructions, press Enter, then upload your photo when Mr. Paul asks for it." : "Paste the instructions, press Enter, and Mr. Paul will walk you through it.";
   box.querySelector("h2").textContent = tool.t; box.querySelector(".lead").textContent = tool.d;
   const btn = document.createElement("button"); btn.className = "big"; btn.textContent = "Copy instructions";
   btn.onclick = async () => { await $("copyBtn").onclick(); btn.textContent = "✓ Copied. Now open an AI and paste"; btn.classList.add("done"); setTimeout(() => { btn.textContent = "Copy instructions"; btn.classList.remove("done"); }, 5000); };
@@ -1245,7 +1247,7 @@ function photoScreen(){
   const links = document.createElement("div"); links.className = "row ailinks2"; links.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin-top:12px";
   [["ChatGPT", "https://chatgpt.com/"], ["Gemini", "https://gemini.google.com/app"]].forEach(([n, u]) => { const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open " + n + " ↗"; a.onclick = () => track("open_ai", { ai: n, from: "photo" }); links.appendChild(a); });
   box.appendChild(links);
-  const note = document.createElement("p"); note.className = "note"; note.textContent = "Why not here? This site can't edit your photos yet, and these AIs do it beautifully. Only use photos of people who have said it's okay.";
+  const note = document.createElement("p"); note.className = "note"; note.textContent = isPhoto ? "Why not here? This site can't edit your photos yet, and these AIs do it beautifully. Only use photos of people who have said it's okay." : "Why not here? This site can't create pictures yet, and these AIs do it beautifully.";
   box.appendChild(note); v.appendChild(box); v.scrollTop = 0;
 }
 $("send").onclick = () => send();
