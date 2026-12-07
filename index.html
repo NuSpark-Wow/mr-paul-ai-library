@@ -387,7 +387,7 @@ button{font-family:inherit;cursor:pointer}
 .search label{display:block;font-weight:700;font-size:15px;margin:0 0 8px 6px;color:#fff}
 .search .hint{font-size:13px;color:#c9d6f0;margin:8px 0 0 6px;line-height:1.4}
 .search .box{position:relative}
-.search .box svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:#5b6f96;pointer-events:none}
+.search .box svg{position:absolute;left:18px;top:26px;transform:translateY(-50%);width:20px;height:20px;color:#5b6f96;pointer-events:none}
 .search input{width:100%;height:52px;border-radius:999px;border:2px solid #fff;background:#fff;color:#123166;padding:0 20px 0 48px;font:inherit;font-size:16px;outline:none;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .search input::placeholder{color:#a9bde3}
 .search input:focus{border-color:var(--brass);box-shadow:0 0 0 3px rgba(242,179,61,.35)}
@@ -1357,7 +1357,7 @@ $("copyClose").onclick = () => $("copyPanel").classList.add("hide");
 function stopSpeech(){}
 
 /* ---------- topics, tool cards, search ---------- */
-function show(which){ ["vTopics", "vTools", "vRun"].forEach(v => $(v).classList.toggle("hide", v !== which)); $("tagline").classList.toggle("hide", which === "vRun"); }
+function show(which){ ["vTopics", "vTools", "vRun"].forEach(v => $(v).classList.toggle("hide", v !== which)); $("tagline").classList.toggle("hide", which === "vRun"); document.querySelector(".top .search").classList.toggle("hide", which === "vRun"); }
 function toolCard(t, withTopic){
   const b = document.createElement("button"); b.className = "tool" + (TOPICS[t.k] === "Kids Corner" ? " kids" : TOPICS[t.k] === "Photo Fun & Image Studio" ? " photo" : "");
   const tagText = withTopic ? TOPICS[t.k] : (t.o || "");
