@@ -702,12 +702,12 @@ body.solo .screen{height:clamp(520px,calc(100vh - 250px),860px)}
             <button id="rExpand" aria-expanded="false">☰ Expand a section ▾</button>
             <button id="rSimpler">☺ Explain it simpler</button>
             <button id="rAsk">? Ask a question</button>
-            <button id="rOther" class="other"><span>✦ Get Another AI's Response</span><small>plus enhanced images</small></button>
+            <button id="rOther" class="other"><span>✦ Get Another AI's Response</span><small>a second perspective</small></button>
             <button id="rSave">⎙ Save</button>
           </div>
           <div class="secrow hide" id="secRow"></div>
           <div class="view" id="view" aria-live="polite"></div>
-          <div class="copypanel hide" id="aiPanel"><b>Your report is copied</b><p id="aiHelp">Paste it into ChatGPT, Gemini, Claude or Copilot to get another response and enhanced images.</p><textarea id="aiText" class="hide" readonly aria-label="Your report, ready to copy"></textarea><div class="row ailinks2" id="aiLinks"></div><div class="row"><button class="alt" id="aiClose">Close</button></div></div>
+          <div class="copypanel hide" id="aiPanel"><b>Your report is copied</b><p id="aiHelp">Paste it into ChatGPT, Gemini, Claude or Copilot to get another response.</p><textarea id="aiText" class="hide" readonly aria-label="Your report, ready to copy"></textarea><div class="row ailinks2" id="aiLinks"></div><div class="row"><button class="alt" id="aiClose">Close</button></div></div>
           <div class="copypanel hide" id="copyPanel"><b>Copy these instructions</b><p id="copyHelp"></p><textarea id="copyText" readonly aria-label="This tool's instructions"></textarea><div class="row"><button id="copyAgain">Copy all</button><button class="alt" id="copyClose">Close</button></div></div>
           <div class="say" id="sayBox">
             <div class="sayhint" id="sayHint">Type your answer or a question, then tap Send.</div>
@@ -1014,31 +1014,13 @@ function describeRow(fig, box, msg, kind, onFind){
   go.onclick = find;
   inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); find(); } });
 }
-// Under every photo: the accuracy line, "Show another photo" (one tap, no typing) and "Describe your own".
+// Under every photo: the accuracy line and "More photos below" (jumps to the See the Real Thing section under the tool)
 function addReplace(fig){
   const box = document.createElement("div"); box.className = "repl";
   accNote(fig, box, "Pictures are matched automatically and may not be exact.");
-  const another = document.createElement("button"); another.className = "replopen"; another.textContent = "Show another photo ›";
-  const msg = document.createElement("div"); msg.className = "replmsg"; msg.setAttribute("aria-live", "polite");
-  box.appendChild(another); box.appendChild(msg); fig.appendChild(box);
-  another.onclick = async () => {
-    if (another.disabled) return; another.disabled = true; msg.textContent = "Looking…";
-    try {
-      const q = fig._q || fig.dataset.q || fig.dataset.c;
-      const d = await fetch("/api/images?q=" + encodeURIComponent(q) + "&not=" + encodeURIComponent((fig._seen || []).join("||"))).then(r => r.json());
-      if (!d.image) { msg.textContent = "No other photo found. Try \u201cDescribe your own.\u201d"; another.disabled = false; return; }
-      track("photo_another", { q: String(q).slice(0, 60) });
-      showPhoto(fig, d.image, fig.dataset.c);
-    } catch(e) { msg.textContent = "Something went wrong. Please try again."; another.disabled = false; }
-  };
-  describeRow(fig, box, msg, "photo", async q => {
-    try {
-      const d = await fetch("/api/images?q=" + encodeURIComponent(q)).then(r => r.json());
-      if (!d.image) return false;
-      track("photo_replace", { q: q.slice(0, 60) });
-      fig._q = q; fig._seen = []; showPhoto(fig, d.image, ""); return true;
-    } catch(e) { return false; }
-  });
+  const more = document.createElement("button"); more.type = "button"; more.className = "replopen"; more.textContent = "📷 More photos below";
+  more.onclick = lwMorePhotos;
+  box.appendChild(more); fig.appendChild(box);
 }
 
 // Diagrams: for a real thing, a real labeled diagram that matches the lesson comes first; otherwise
@@ -1289,11 +1271,11 @@ $("rAsk").onclick = () => { $("sayHint").textContent = "Ask Mr. Paul anything ab
 $("rSave").onclick = () => window.print();
 $("rOther").onclick = async () => {
   if (!lastReport || !tool) return;
-  const text = "Here is a report from Mr. Paul's AI Library (Learn...Wow!), from the tool \"" + tool.t + "\". Please give me your own response on the same subject: check it for accuracy, add anything important that's missing, and create enhanced images or illustrations to go with it.\n\n---\n\n" + plainReport(lastReport);
+  const text = "Here is a report from Mr. Paul's AI Library (Learn...Wow!), from the tool \"" + tool.t + "\". Please give me your own response on the same subject: check it for accuracy and add anything important that's missing.\n\n---\n\n" + plainReport(lastReport);
   const ok = await tryCopy(text);
   $("aiText").value = text; $("aiText").classList.toggle("hide", ok);
   $("aiPanel").querySelector("b").textContent = ok ? "Your report is copied" : "Copy your report";
-  $("aiHelp").textContent = ok ? "Paste it into ChatGPT, Gemini, Claude or Copilot to get another response and enhanced images." : "Select all the text below and copy it, then paste it into ChatGPT, Gemini, Claude or Copilot to get another response and enhanced images.";
+  $("aiHelp").textContent = ok ? "Paste it into ChatGPT, Gemini, Claude or Copilot to get another response." : "Select all the text below and copy it, then paste it into ChatGPT, Gemini, Claude or Copilot to get another response.";
   const links = $("aiLinks"); links.innerHTML = "";
   [["ChatGPT", "https://chatgpt.com/"], ["Gemini", "https://gemini.google.com/app"], ["Claude", "https://claude.ai/new"], ["Copilot", "https://copilot.microsoft.com/"]].forEach(([n, u]) => { const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open " + n + " ↗"; a.onclick = () => track("open_ai", { ai: n, from: "report" }); links.appendChild(a); });
   $("aiPanel").classList.remove("hide");
@@ -1567,6 +1549,9 @@ fetch("/catalog.json").then(r => r.json()).then(c => {
   }); }).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['placeholder']});
   scan(document);
 })();
+
+// "More photos below": asks the website page to scroll down to the See the Real Thing section (CSS ID "photos")
+function lwMorePhotos(){ try { parent.postMessage({ lwScrollPhotos: true }, "*"); } catch (e) {} }
 </script>
 </body>
 </html>
